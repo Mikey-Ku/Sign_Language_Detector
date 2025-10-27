@@ -1,0 +1,22 @@
+# Training config for the landmark-based MLP
+seed: 42
+data:
+  csv_dir: data/landmarks/csv
+  train_split: 0.8
+  shuffle: true
+  two_hands: true   # if true, expect up to 2 hands (will zero-pad when one hand only)
+  augment:
+    jitter_std: 0.01  # gaussian noise on landmark coords
+    random_flip: true # horizontal flip (mirrors left/right)
+train:
+  batch_size: 128
+  num_workers: 0
+  epochs: 30
+  lr: 1.5e-3
+  weight_decay: 1.0e-4
+  early_stop_patience: 5
+model:
+  hidden_sizes: [256, 128]
+  dropout: 0.2
+log:
+  out_dir: runs/landmarks

@@ -1,0 +1,11 @@
+torch
+torchvision
+torchaudio
+mediapipe
+opencv-python
+numpy
+pandas
+scikit-learn
+tqdm
+matplotlib
+pyyaml
